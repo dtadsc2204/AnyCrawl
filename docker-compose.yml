@@ -16,6 +16,8 @@ x-common-env: &common-env
     ANYCRAWL_API_AUTH_ENABLED: ${ANYCRAWL_API_AUTH_ENABLED:-false}
     ANYCRAWL_API_DB_TYPE: "sqlite"
     ANYCRAWL_API_DB_CONNECTION: "/usr/src/app/db/database.db"
+    ANYCRAWL_API_KEY: ${ANYCRAWL_API_KEY} 
+    OPENAI_API_KEY: ${OPENAI_API_KEY}
 
 services:
     api:
@@ -27,7 +29,7 @@ services:
         environment:
             <<: *common-env
         ports:
-            - "8080:8080"
+            - "8989:8080"
         volumes:
             - ./storage:/usr/src/app/storage
             - ./db:/usr/src/app/db
